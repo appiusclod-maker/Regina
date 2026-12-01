@@ -1731,7 +1731,7 @@ async function r112DeleteSafeSave(){const db=await r112DB();return new Promise((
 function r112HasNewer(backup,current){
  if(!backup?.club||!backup?.squad)return false;
  if(!current)return true;
- const p=b=>(Number(b.season)||1)*100000+(Number(b.results?.length)||0)*100+(Number(b.game)||0);
+ const p=b=>(Number(b.season)||1)*100000+(Number(b.results?.length)||0)*100+(Number(b.game)||0)+(b.reginaWorld?(1+Number(b.reginaWorld.played||0))*10000000:0);
  const diff=p(backup)-p(current);
  if(diff!==0)return diff>0;
  return (Number(backup._reginaSavedAt)||0)>(Number(current._reginaSavedAt)||0)+300;
@@ -1986,10 +1986,10 @@ const r112CSS=document.createElement('style');r112CSS.textContent=`
   let rsRecovery=Promise.resolve();
   const rsDate=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
   const rsCareer=s=>String(s?.club||'')+'|'+String(s?.created||'')+'|'+String(s?.season||1);
-  const rsScore=s=>(Number(s?.season)||1)*1000000+(Number(s?.game)||0)*100+(s?.results?.length||0);
+  const rsScore=s=>(Number(s?.season)||1)*1000000+(Number(s?.game)||0)*100+(s?.results?.length||0)+((s?.reginaWorld||s?.worldActive)?(1+Number(s?.reginaWorld?.played??s?.worldPlayed??0))*100000000:0);
   const rsMeta=c=>({club:c?.football?.club||'',league:c?.football?.league||'',season:c?.football?.season||1,
     game:c?.football?.game||0,results:c?.football?.results?.length||0,
-    nextDay:c?.football?.nextDay||'',created:c?.football?.created||'',savedAt:c?.savedAt||c?.football?._reginaSavedAt||0});
+    nextDay:c?.football?.nextDay||'',created:c?.football?.created||'',worldActive:!!c?.football?.reginaWorld,worldPlayed:Number(c?.football?.reginaWorld?.played||0),savedAt:c?.savedAt||c?.football?._reginaSavedAt||0});
   const rsClone=o=>typeof structuredClone==='function'?structuredClone(o):JSON.parse(JSON.stringify(o));
   const rsLabel=c=>{const f=c?.football||{};return (teamById(f.club)?.name||f.club||'Squadra sconosciuta')+
     ' · stagione '+(f.season||1)+' · '+(f.game||0)+' giornate · '+(f.nextDay||'data non nota')};
@@ -3373,6 +3373,7 @@ const r116Styles=document.createElement('style');r116Styles.textContent=`
 @media(max-width:370px){.r116-wellness-summary{align-items:flex-start}.r116-wellness-summary strong{font-size:11px}.r116-wellness-actions button{min-width:80px}}
 `;document.head.appendChild(r116Styles);
 
+window.reginaWorldBridge={ready:()=>!document.documentElement.classList.contains("regina-boot-locked")&&!r112Blocked&&r112Status!=="error",review:day=>r11ReviewLive(day),triggers:()=>rSpecialTriggers(),hasTechnical:()=>todayTasks().some(t=>taskHasCategory(t,"technical"))};
 if(st)render();
 })();
 

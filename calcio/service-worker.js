@@ -1,9 +1,9 @@
 /* REGINA CALCIO PWA 1.1.26 — scope esclusivo /calcio/.
    I dati restano locali; il modulo Traguardi è disponibile anche offline. */
 'use strict';
-const VERSION='regina-calcio-pwa-1126';
+const VERSION='regina-calcio-pwa-mondiale-201';
 const SHELL=VERSION+'-core',CRESTS='regina-calcio-stemmi-2026-27-v1';
-const STATIC=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./regina-upgrade.js','./regina-traguardi.js','./regina-hninn-export.js','./regina-ricorrenze.js','./regina-portiere-emergenza.js'];
+const STATIC=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./regina-upgrade.js','./regina-traguardi.js','./regina-hninn-export.js','./regina-ricorrenze.js','./regina-portiere-emergenza.js','./regina-world-data.js?v=201','./regina-mondiale.js?v=201'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(SHELL).then(cache=>cache.addAll(STATIC)).then(()=>self.skipWaiting()));
 });
